@@ -1,0 +1,82 @@
+{
+  "brand": "TailScope Assistant",
+  "networks": [
+    {
+      "name": "tailscope",
+      "front_man": "tailscope_assistant",
+      "hocon": "./tailscope.network.json",
+      "description": "Ask which long-tail Solana tokens look riskiest, why their mint or freeze authority matters, and manage your watchlist.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which tokens in this snapshot are the riskiest, and why?",
+        "Which tokens still have a live mint authority, so the issuer can print more supply?",
+        "Explain REKT's risk score and its on-chain flags.",
+        "Show me POPCAT on the page.",
+        "Add REKT to my watchlist, then show only my watchlist in the table.",
+        "Which on-chain verified tokens look safest in this snapshot?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tailscope",
+    "front_man": "tailscope_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0a7a5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tailscope",
+        "front_man": "tailscope_assistant",
+        "aliases": [
+          "tailscope",
+          "tailscope_assistant"
+        ],
+        "url": "tailscope"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_tailscope_state",
+      "search_tokens",
+      "get_token_detail",
+      "show_token",
+      "set_view",
+      "toggle_watchlist"
+    ]
+  }
+}
