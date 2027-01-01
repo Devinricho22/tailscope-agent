@@ -15,7 +15,8 @@
         "Explain REKT's risk score and its on-chain flags.",
         "Show me POPCAT on the page.",
         "Add REKT to my watchlist, then show only my watchlist in the table.",
-        "Which on-chain verified tokens look safest in this snapshot?"
+        "Which on-chain verified tokens look safest in this snapshot?",
+        "Before my agent connects to another site, can you have that site's agents checked for trust?"
       ]
     }
   ],
@@ -24,11 +25,14 @@
     "mock": false,
     "byok_router": "https://openrouter.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://montbaga.github.io",
+    "https://factgate.vercel.app"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only."
+    "note": "Calls only the partner sites in allowed_peers (Agent Customs and FactGate, for trust checks the visitor asks for), after the visitor agrees on the runtime consent card, plus page-local actions. No private context is shared with partners."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
